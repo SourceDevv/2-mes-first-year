@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Una cartita mwak</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #ffd9e8; overscroll-behavior: none; }
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+    #overlay {
+      position: fixed; inset: 0; display: none; place-items: center; padding: 16px;
+      background: rgba(120, 40, 80, .45); backdrop-filter: blur(4px); z-index: 10;
+    }
+    #overlay.open { display: grid; }
+    .letter {
+      position: relative; box-sizing: border-box; width: min(100%, 520px); max-height: 88dvh; overflow-y: auto;
+      padding: clamp(24px, 6vw, 44px) clamp(20px, 6vw, 40px);
+      background: repeating-linear-gradient(#fffaf0 0 31px, #f6d3e0 31px 32px);
+      border-radius: 6px; box-shadow: 0 20px 60px rgba(90, 20, 60, .45);
+      font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; color: #5a2a45;
+      font-size: clamp(16px, 4.2vw, 20px); line-height: 32px;
+      animation: unfold .45s ease-out;
+    }
+    .letter h1 { margin: 0 0 8px; font-size: 1.3em; line-height: 1.4; font-weight: 600; }
+    .letter p { margin: 0 0 32px; }
+    .letter .sign { text-align: right; margin: 0; }
+    #close {
+      position: sticky; top: 0; float: right; margin: -12px -8px 0 0; width: 44px; height: 44px;
+      border: 0; border-radius: 50%; background: #ff8fb8; color: #fff; font-size: 24px; cursor: pointer;
+    }
+    @keyframes unfold { from { transform: scale(.6) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="overlay" role="dialog" aria-modal="true" aria-label="Letter">
+    <article class="letter">
+      <button id="close" aria-label="Close letter">×</button>
+      <h1>Mi niña linda</h1>
+      <p>Quiero primero darle las gracias a Diosito, por permitirme estar contigo, por ponerte en mi camino y poder darte mi amor, y gracias a ti mi niña, por estar conmigo, Quiero que shepas que te jamo 3 millionehshssh mueejejeje, Eres el amor de mi vida mi niña preciosa, Shoy el chico mas feliz a tu lado y te extraño mushomushomusho, me has hecho mucha falta este mes, aun ashi</p>
+      <p>Quiero desearte que tengas un día tan shuave como tu piel y monito como tu voz, y amoroso como este jardín rosa que hiche para ti mwak mwak mwak.</p>
+      <p class="sign">Con cariño, <br>Tu patito quakkk ♥</p>
+    </article>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

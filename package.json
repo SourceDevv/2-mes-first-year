@@ -1,0 +1,13 @@
+{
+  "name": "pocha-letter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vite": "^8.4.1"
+  }
+}
